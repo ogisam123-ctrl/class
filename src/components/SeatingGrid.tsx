@@ -29,7 +29,7 @@ export default function SeatingGrid({
   };
 
   return (
-    <div id="seating-export-area" className="w-full bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col items-center">
+    <div id="seating-export-area" className="w-full bg-slate-900 p-6 rounded-3xl border border-slate-800/80 shadow-sm flex flex-col items-center">
       {/* Blackboard Banner */}
       <div className="w-full max-w-xl py-3 mb-6 bg-emerald-800 text-emerald-100 font-black text-center text-sm rounded-2xl shadow-inner border-b-4 border-emerald-900 tracking-widest">
         🟢 칠 판 ( 교 탁 ) 🟢
@@ -67,11 +67,11 @@ export default function SeatingGrid({
                 className={`relative h-20 sm:h-22 rounded-2xl border p-2 flex flex-col justify-between items-center transition-all select-none ${spacingClass} ${
                   student
                     ? student.gender === 'F'
-                      ? 'bg-rose-50/80 border-rose-200 text-rose-900'
+                      ? 'bg-rose-950/40 border-rose-800 text-rose-200'
                       : student.gender === 'M'
-                      ? 'bg-sky-50/80 border-sky-200 text-sky-900'
-                      : 'bg-slate-50 border-slate-200 text-slate-800'
-                    : 'bg-slate-50/50 border-dashed border-slate-200 text-slate-300'
+                      ? 'bg-sky-950/40 border-sky-800 text-sky-200'
+                      : 'bg-slate-800 border-slate-700 text-slate-100'
+                    : 'bg-slate-950/50 border-dashed border-slate-800 text-slate-650'
                 }`}
               >
                 <span className="text-[10px] font-extrabold opacity-40 self-start">{idx + 1}</span>

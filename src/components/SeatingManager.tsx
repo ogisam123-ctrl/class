@@ -141,12 +141,12 @@ export default function SeatingManager() {
   return (
     <div className="space-y-4">
       {/* Top Main Action Bar */}
-      <div className="bg-white rounded-3xl border border-slate-100 p-5 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="bg-slate-900 rounded-3xl border border-slate-800/80 p-5 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
         {/* Shuffle Main Button */}
         <button
           onClick={handleShuffle}
           disabled={isShuffling || students.length === 0}
-          className="w-full sm:w-auto px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-black text-lg rounded-2xl shadow-lg shadow-blue-200 flex items-center justify-center space-x-2 transition-transform active:scale-95 disabled:opacity-50"
+          className="w-full sm:w-auto px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-black text-lg rounded-2xl shadow-lg shadow-blue-900/30 flex items-center justify-center space-x-2 transition-transform active:scale-95 disabled:opacity-50"
         >
           <Shuffle className={`w-6 h-6 ${isShuffling ? 'animate-spin' : ''}`} />
           <span>{isShuffling ? '믹스 중...' : '🎲 자리 섞기!'}</span>
@@ -156,7 +156,7 @@ export default function SeatingManager() {
         <div className="flex items-center space-x-2 w-full sm:w-auto justify-end">
           <button
             onClick={() => setShowEditNames(!showEditNames)}
-            className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center space-x-1.5 transition-colors"
+            className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold flex items-center space-x-1.5 transition-colors"
           >
             <Edit3 className="w-4 h-4" />
             <span>명단 편집 ({students.length}명)</span>
@@ -164,7 +164,7 @@ export default function SeatingManager() {
 
           <button
             onClick={() => setShowSettings(!showSettings)}
-            className="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center space-x-1.5 transition-colors"
+            className="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold flex items-center space-x-1.5 transition-colors"
           >
             <Settings2 className="w-4 h-4" />
             <span>설정</span>
@@ -172,7 +172,7 @@ export default function SeatingManager() {
 
           <button
             onClick={handleDownloadImage}
-            className="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center space-x-1.5 transition-colors"
+            className="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold flex items-center space-x-1.5 transition-colors"
             title="이미지 저장"
           >
             <Download className="w-4 h-4" />
@@ -182,12 +182,12 @@ export default function SeatingManager() {
 
       {/* Edit Names Panel (Toggled) */}
       {showEditNames && (
-        <div className="bg-white rounded-3xl border border-slate-100 p-5 shadow-sm space-y-3 animate-fadeIn">
+        <div className="bg-slate-900 rounded-3xl border border-slate-800/80 p-5 shadow-sm space-y-3 animate-fadeIn">
           <div className="flex items-center justify-between">
-            <h3 className="font-bold text-sm text-slate-800">학생 이름 일괄 입력</h3>
+            <h3 className="font-bold text-sm text-white">학생 이름 일괄 입력</h3>
             <button
               onClick={handleLoadSample}
-              className="text-xs font-bold text-purple-600 hover:underline flex items-center space-x-1"
+              className="text-xs font-bold text-purple-400 hover:underline flex items-center space-x-1"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>샘플 24명 1초 입력</span>
@@ -198,11 +198,11 @@ export default function SeatingManager() {
             value={rawText}
             onChange={(e) => setRawText(e.target.value)}
             placeholder="이름을 줄바꿈이나 쉼표로 입력하세요"
-            className="w-full p-3 border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full p-3 border border-slate-700 rounded-xl bg-slate-850 text-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-transparent"
           />
           <button
             onClick={handleSaveNames}
-            className="w-full py-2.5 bg-slate-900 text-white font-bold text-xs rounded-xl"
+            className="w-full py-2.5 bg-blue-600 hover:bg-blue-750 text-white font-bold text-xs rounded-xl transition-colors"
           >
             명단 저장 및 적용
           </button>
@@ -211,9 +211,9 @@ export default function SeatingManager() {
 
       {/* Settings Panel (Toggled) */}
       {showSettings && (
-        <div className="bg-white rounded-3xl border border-slate-100 p-5 shadow-sm grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs font-bold text-slate-700 animate-fadeIn">
+        <div className="bg-slate-900 rounded-3xl border border-slate-800/80 p-5 shadow-sm grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs font-bold text-slate-200 animate-fadeIn">
           <div>
-            <label className="block mb-1 text-slate-400">행 개수</label>
+            <label className="block mb-1 text-slate-500">행 개수</label>
             <select
               value={config.rows}
               onChange={(e) => {
@@ -222,7 +222,7 @@ export default function SeatingManager() {
                 StorageService.setSeatingConfig(newCfg);
                 generateInitialSeats(students, newCfg);
               }}
-              className="w-full p-2 border border-slate-200 rounded-xl"
+              className="w-full p-2 border border-slate-700 rounded-xl bg-slate-800 text-white focus:outline-none focus:ring-1 focus:ring-blue-500"
             >
               {[2, 3, 4, 5, 6].map((r) => (
                 <option key={r} value={r}>
@@ -233,7 +233,7 @@ export default function SeatingManager() {
           </div>
 
           <div>
-            <label className="block mb-1 text-slate-400">열 개수</label>
+            <label className="block mb-1 text-slate-500">열 개수</label>
             <select
               value={config.cols}
               onChange={(e) => {
@@ -242,7 +242,7 @@ export default function SeatingManager() {
                 StorageService.setSeatingConfig(newCfg);
                 generateInitialSeats(students, newCfg);
               }}
-              className="w-full p-2 border border-slate-200 rounded-xl"
+              className="w-full p-2 border border-slate-700 rounded-xl bg-slate-800 text-white focus:outline-none focus:ring-1 focus:ring-blue-500"
             >
               {[2, 4, 6, 8].map((c) => (
                 <option key={c} value={c}>
@@ -253,7 +253,7 @@ export default function SeatingManager() {
           </div>
 
           <div>
-            <label className="block mb-1 text-slate-400">배치 모양</label>
+            <label className="block mb-1 text-slate-500">배치 모양</label>
             <select
               value={config.mode}
               onChange={(e) => {
@@ -261,7 +261,7 @@ export default function SeatingManager() {
                 setConfig(newCfg);
                 StorageService.setSeatingConfig(newCfg);
               }}
-              className="w-full p-2 border border-slate-200 rounded-xl"
+              className="w-full p-2 border border-slate-700 rounded-xl bg-slate-800 text-white focus:outline-none focus:ring-1 focus:ring-blue-500"
             >
               <option value="pairs">👫 2인 짝꿍</option>
               <option value="single">🧍 1인 시험</option>

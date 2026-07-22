@@ -67,22 +67,22 @@ export default function MealWidget({ school }: MealWidgetProps) {
   })();
 
   return (
-    <div className="bg-white rounded-3xl border border-slate-100 shadow-sm p-6 space-y-4">
+    <div className="bg-slate-900 rounded-3xl border border-slate-800/80 shadow-sm p-6 space-y-4">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-2">
-          <div className="p-2 bg-amber-100 text-amber-700 rounded-xl">
+          <div className="p-2 bg-amber-950/50 text-amber-400 rounded-xl">
             <Utensils className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-extrabold text-base text-slate-800">오늘의 급식 식단</h3>
-            <p className="text-xs text-slate-400 font-medium">{school.SCHUL_NM}</p>
+            <h3 className="font-extrabold text-base text-white">오늘의 급식 식단</h3>
+            <p className="text-xs text-slate-500 font-medium">{school.SCHUL_NM}</p>
           </div>
         </div>
 
         <button
           onClick={() => setShowAllergyGuide(!showAllergyGuide)}
-          className="text-xs font-bold text-slate-500 hover:text-slate-800 flex items-center space-x-1"
+          className="text-xs font-bold text-slate-400 hover:text-slate-200 flex items-center space-x-1"
         >
           <Info className="w-3.5 h-3.5" />
           <span>알레르기</span>
@@ -90,20 +90,20 @@ export default function MealWidget({ school }: MealWidgetProps) {
       </div>
 
       {/* Date Switcher */}
-      <div className="flex items-center justify-between p-2 rounded-xl bg-slate-50 text-xs font-bold text-slate-700">
+      <div className="flex items-center justify-between p-2 rounded-xl bg-slate-800 text-xs font-bold text-slate-200">
         <button
           onClick={() => changeDate(-1)}
-          className="p-1 hover:bg-slate-200 rounded-lg transition-colors"
+          className="p-1 hover:bg-slate-700 rounded-lg transition-colors"
         >
           <ChevronLeft className="w-4 h-4" />
         </button>
         <div className="flex items-center space-x-1">
-          <Calendar className="w-3.5 h-3.5 text-slate-400 mr-1" />
+          <Calendar className="w-3.5 h-3.5 text-slate-500 mr-1" />
           <span>{formatDateKorean(formattedYmdStr)}</span>
         </div>
         <button
           onClick={() => changeDate(1)}
-          className="p-1 hover:bg-slate-200 rounded-lg transition-colors"
+          className="p-1 hover:bg-slate-700 rounded-lg transition-colors"
         >
           <ChevronRight className="w-4 h-4" />
         </button>
@@ -111,7 +111,7 @@ export default function MealWidget({ school }: MealWidgetProps) {
 
       {/* Allergy Info Toggle Banner */}
       {showAllergyGuide && (
-        <div className="p-3 bg-amber-50 rounded-2xl text-[11px] text-amber-900 space-y-1">
+        <div className="p-3 bg-amber-950/30 rounded-2xl text-[11px] text-amber-200 space-y-1">
           <span className="font-bold block">💡 숫자별 알레르기 안내:</span>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-1 text-[10px]">
             {Object.entries(ALLERGY_MAP).map(([num, name]) => (
@@ -126,27 +126,27 @@ export default function MealWidget({ school }: MealWidgetProps) {
       {/* Dishes List */}
       <div className="py-2">
         {loading ? (
-          <div className="py-8 flex flex-col items-center justify-center text-slate-400 space-y-2">
-            <Loader2 className="w-6 h-6 animate-spin text-amber-500" />
+          <div className="py-8 flex flex-col items-center justify-center text-slate-500 space-y-2">
+            <Loader2 className="w-6 h-6 animate-spin text-amber-455" />
             <span className="text-xs">식단을 불러오는 중...</span>
           </div>
         ) : errorMsg || !mealData ? (
-          <div className="py-8 text-center text-xs text-slate-400 font-medium">{errorMsg}</div>
+          <div className="py-8 text-center text-xs text-slate-500 font-medium">{errorMsg}</div>
         ) : (
           <div className="space-y-2">
-            <div className="flex items-center justify-between text-xs font-bold text-slate-500 pb-2 border-b border-slate-100">
+            <div className="flex items-center justify-between text-xs font-bold text-slate-400 pb-2 border-b border-slate-800">
               <span>메뉴 ({mealData.MMEAL_SC_NM || '중식'})</span>
-              <span className="text-amber-600">🔥 {mealData.CAL_INFO}</span>
+              <span className="text-amber-400">🔥 {mealData.CAL_INFO}</span>
             </div>
             <ul className="space-y-1.5 pt-1">
               {mealData.dishes.map((dish, idx) => (
                 <li
                   key={idx}
-                  className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 text-xs font-bold text-slate-800"
+                  className="flex items-center justify-between p-2.5 rounded-xl bg-slate-800/80 text-xs font-bold text-slate-100"
                 >
                   <span>{dish.name}</span>
                   {dish.allergies.length > 0 && (
-                    <span className="text-[10px] text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded font-mono">
+                    <span className="text-[10px] text-amber-400 bg-amber-950/50 px-1.5 py-0.5 rounded font-mono">
                       {dish.allergies.join('.')}
                     </span>
                   )}

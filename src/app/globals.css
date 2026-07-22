@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+body {
+  background-color: #020617; /* slate-950 */
+  color: #f8fafc; /* slate-50 */
+}
+
 @layer utilities {
   @keyframes fadeIn {
     from {

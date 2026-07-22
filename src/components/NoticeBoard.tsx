@@ -50,18 +50,18 @@ export default function NoticeBoard() {
   };
 
   return (
-    <div className="bg-white rounded-3xl border border-slate-100 shadow-sm p-6 space-y-4">
+    <div className="bg-slate-900 rounded-3xl border border-slate-800/80 shadow-sm p-6 space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-2">
-          <div className="p-2 bg-emerald-100 text-emerald-700 rounded-xl">
+          <div className="p-2 bg-emerald-950/50 text-emerald-400 rounded-xl">
             <ClipboardList className="w-5 h-5" />
           </div>
-          <h3 className="font-extrabold text-base text-slate-800">학급 알림장</h3>
+          <h3 className="font-extrabold text-base text-white">학급 알림장</h3>
         </div>
 
         <button
           onClick={() => setShowAdd(!showAdd)}
-          className="px-3 py-1 bg-emerald-600 text-white rounded-xl text-xs font-bold flex items-center space-x-1"
+          className="px-3 py-1 bg-emerald-600 hover:bg-emerald-750 text-white rounded-xl text-xs font-bold flex items-center space-x-1 transition-colors"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>등록</span>
@@ -69,12 +69,12 @@ export default function NoticeBoard() {
       </div>
 
       {showAdd && (
-        <form onSubmit={handleAdd} className="p-3 bg-slate-50 rounded-2xl space-y-2 text-xs">
+        <form onSubmit={handleAdd} className="p-3 bg-slate-800 rounded-2xl space-y-2 text-xs">
           <div className="flex gap-2">
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value as any)}
-              className="p-2 border border-slate-200 rounded-xl bg-white font-bold"
+              className="p-2 border border-slate-700 rounded-xl bg-slate-900 text-white font-bold focus:outline-none focus:ring-1 focus:ring-emerald-500"
             >
               <option value="알림장">알림장</option>
               <option value="준비물">준비물</option>
@@ -85,11 +85,11 @@ export default function NoticeBoard() {
               placeholder="내용 입력"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="flex-1 p-2 border border-slate-200 rounded-xl bg-white font-medium"
+              className="flex-1 p-2 border border-slate-700 rounded-xl bg-slate-900 text-white font-medium focus:outline-none focus:ring-1 focus:ring-emerald-500"
               required
             />
           </div>
-          <button type="submit" className="w-full py-1.5 bg-emerald-600 text-white font-bold rounded-xl">
+          <button type="submit" className="w-full py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl transition-colors">
             저장
           </button>
         </form>
@@ -100,23 +100,23 @@ export default function NoticeBoard() {
           <div
             key={item.id}
             className={`p-3 rounded-2xl border flex items-center justify-between group transition-colors ${
-              item.isCompleted ? 'bg-slate-50 border-slate-100 opacity-50' : 'bg-slate-50/60 border-slate-100'
+              item.isCompleted ? 'bg-slate-900/40 border-slate-800/40 opacity-40' : 'bg-slate-800/60 border-slate-800/80'
             }`}
           >
             <div className="flex items-center space-x-2.5">
-              <button onClick={() => handleToggle(item.id)} className="text-slate-400">
+              <button onClick={() => handleToggle(item.id)} className="text-slate-500">
                 {item.isCompleted ? (
                   <CheckCircle2 className="w-4 h-4 text-emerald-500" />
                 ) : (
                   <Circle className="w-4 h-4" />
                 )}
               </button>
-              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-white text-slate-600 border border-slate-200">
+              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-750">
                 {item.category}
               </span>
               <span
-                className={`text-xs font-bold text-slate-800 ${
-                  item.isCompleted ? 'line-through text-slate-400' : ''
+                className={`text-xs font-bold text-slate-100 ${
+                  item.isCompleted ? 'line-through text-slate-500' : ''
                 }`}
               >
                 {item.title}
@@ -124,7 +124,7 @@ export default function NoticeBoard() {
             </div>
             <button
               onClick={() => handleDelete(item.id)}
-              className="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-red-500"
+              className="opacity-0 group-hover:opacity-100 text-slate-500 hover:text-red-400 transition-opacity"
             >
               <Trash2 className="w-3.5 h-3.5" />
             </button>

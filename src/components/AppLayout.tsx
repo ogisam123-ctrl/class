@@ -29,14 +29,14 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans flex flex-col selection:bg-indigo-500 selection:text-white">
+    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans flex flex-col selection:bg-indigo-500 selection:text-white">
       <Navbar currentSchool={currentSchool} onOpenSchoolSearch={() => setIsSearchOpen(true)} />
       
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {children}
       </main>
 
-      <footer className="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-400 font-medium print:hidden">
+      <footer className="bg-slate-950 border-t border-slate-800/80 py-6 text-center text-xs text-slate-500 font-medium print:hidden">
         <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
           <span>© 2026 우리반 ClassOn - 나이스 급식 API 연동 & 랜덤 자리 배치 시스템</span>
           <span>NEIS OpenAPI • Next.js 14 App Router</span>
